@@ -1,8 +1,4 @@
-# NOT IN USE. Live runs docker-compose.yml (uploads bind-mounted at
-# ./backend/uploads). This file mounts a separate named volume for uploads, so
-# starting it splits photos and employee documents across two places.
-#
-# Production Docker Compose.
+# Production Docker Compose — this is the file used to deploy Yantra HRMS.
 #
 # Differences from docker-compose.yml (the dev/seed setup):
 #   • DB and backend are NOT port-exposed to the host — only the frontend
@@ -84,23 +80,26 @@ services:
       context: ./frontend
       args:
         # Baked into the Vite bundle at build time so "Sign in with Google"
-        # appears in production. Defaults live in frontend/Dockerfile; override
-        # here (or via the shell / --env-file) only if the values ever change.
-        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-981002835126-5cnvmt801mv858v2cvsuith9n1g5nsdh.apps.googleusercontent.com}
-        VITE_GOOGLE_HOSTED_DOMAIN: ${VITE_GOOGLE_HOSTED_DOMAIN:-altiusnxt.com}
+        # appears in production. Left blank until Yantra24x7's own OAuth
+        # Client ID and domain are set up — with VITE_GOOGLE_CLIENT_ID blank,
+        # the "Sign in with Google" button hides itself and the backend
+        # returns 503 for POST /api/auth/google (see GOOGLE_CLIENT_ID in
+        # backend/.env). Set both here (via shell env or --env-file) once
+        # the Yantra24x7 subdomain and OAuth client exist.
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_GOOGLE_HOSTED_DOMAIN: ${VITE_GOOGLE_HOSTED_DOMAIN:-}
     restart: unless-stopped
     depends_on:
       backend:
         condition: service_healthy
     ports:
-      # Bind to 127.0.0.1:3006 — the production VPS runs a system nginx (with
-      # certbot for TLS) that reverse-proxies nxtpeople.altiusnxt.tech ->
-      # http://127.0.0.1:3006. Binding to 127.0.0.1 (not 0.0.0.0) keeps the
-      # container reachable only from the host, so the public never hits the
-      # container directly without going through nginx's HTTPS termination.
-      # If you're running this without a host nginx, change to "80:80" and
-      # accept that there's no TLS until you put a reverse proxy in front.
-      - "127.0.0.1:3006:80"
+      # TEMPORARY: bound to all interfaces on 3016 for direct IP:port testing
+      # at http://72.61.245.208:3016 — there is no TLS and no host nginx in
+      # front yet, so this is plain HTTP. Once a domain + certbot/host nginx
+      # is set up for Yantra24x7, switch this back to "127.0.0.1:3016:80"
+      # (binding to loopback only) and let the host nginx terminate TLS and
+      # reverse-proxy to it, same pattern as the original 127.0.0.1:3006 setup.
+      - "3016:80"
     healthcheck:
       # `wget --spider` is the busybox-compatible idiom (nginx:alpine ships
       # busybox's stripped-down wget). The previous `wget -qO-` worked in

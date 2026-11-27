@@ -9,18 +9,13 @@ import './Login.css';
 
 /* ── Branding config (left panel) ─────────────────────────────────────────
    Pure presentation — does not affect any auth logic. */
-const SUPPORT_EMAIL = 'it@altiusnxt.com';
+const SUPPORT_EMAIL = 'hr@yantra24x7.com';
 const FEATURES = [
   { icon: CalendarCheck, title: 'Attendance & Time Tracking', desc: 'Be on time. Stay in sync with your work.' },
   { icon: Users,          title: 'Leave & Holiday Management', desc: 'Plan, apply, approve and manage effortlessly.' },
 ];
 const SUITE = [
-  { name: 'HR',         active: true },
-  { name: 'LMS',        url: 'https://lms.altiusnxt.tech/login' },
-  { name: 'Billing',    url: 'http://72.61.245.208:5000/login' },
-  { name: 'Helpdesk',   url: 'https://tickets.altiusnxt.tech/login' },
-  { name: 'Assessment', url: 'https://assess.altiusnxt.tech' },
-  { name: 'Reports',    url: 'https://ur.altiusnxt.tech' },
+  { name: 'HR', active: true },
 ];
 
 const Spinner = ({ dark }) => <span className={`spinner${dark ? ' spinner-dark' : ''}`} />;
@@ -31,10 +26,8 @@ const LeftPanel = () => (
     <div className="geo" aria-hidden="true">
       <div className="geo-1" /><div className="geo-2" /><div className="geo-3" />
     </div>
-    {/* The AltiusNxt logo is already part of the shared background photo
-        (top-left) — see the note to the user about item 1 (logo position/
-        brightness) for why this isn't a separate, independently movable
-        element right now. */}
+    {/* The Yantra24x7 logo is already part of the shared background image
+        (top-left), rather than a separate, independently movable element. */}
     <div className="left-body">
       <p className="access-label">Secure Workspace Access</p>
       <h2 className="app-name">Empowering People.<br/>Enabling <span className="app-name-accent">Progress.</span></h2>
@@ -53,7 +46,7 @@ const LeftPanel = () => (
     </div>
     <div className="left-bottom">
       <div className="bottom-divider" />
-      <p className="suite-label">Part of AltiusNxt Suite</p>
+      <p className="suite-label">Yantra24x7 HRMS</p>
       <div className="suite-chips">
         {SUITE.map(s =>
           s.active
@@ -98,7 +91,7 @@ function StepEmail({ onNext, onGoogleMfaRequired }) {
   return (
     <>
       <h1 className="step-title">Welcome</h1>
-      <p className="step-sub">Sign in to your AltiusNxt workspace</p>
+      <p className="step-sub">Sign in to your Yantra24x7 workspace</p>
 
       <form className="form" onSubmit={handleSubmit} noValidate>
         <div className="field">
@@ -106,7 +99,7 @@ function StepEmail({ onNext, onGoogleMfaRequired }) {
           <input
             type="email" id="inp-email" value={email}
             onChange={e => setEmail(e.target.value)}
-            placeholder="you@altiusnxt.com" autoComplete="email" autoFocus
+            placeholder="you@yantra24x7.com" autoComplete="email" autoFocus
           />
         </div>
         {error && <p className="msg-error">{error}</p>}
@@ -269,7 +262,7 @@ function StepAccept({ email, firstName, setupToken, onBack }) {
       </p>
       <div className="terms-box">
         <p style={{ fontWeight: 600, color: '#334155', marginBottom: 6 }}>Platform Usage Agreement</p>
-        By confirming access, you agree to use Nxt People responsibly and in accordance with your organization's
+        By confirming access, you agree to use Yantra HRMS responsibly and in accordance with your organization's
         HR policies. All activity on this platform may be monitored and is subject to company guidelines. Your
         personal data will be processed as described in the company privacy policy.
       </div>
@@ -493,7 +486,7 @@ export default function Login() {
           <div className="right-quote" aria-hidden="true">
             <p>&ldquo;People are the<br/>power behind progress.&rdquo;</p>
             <div className="right-quote-rule" />
-            <span className="right-quote-attr">– AltiusNxt</span>
+            <span className="right-quote-attr">– Yantra24x7</span>
           </div>
           <div className="right-content">
             {step === 'email' && <StepEmail onNext={handleEmailNext} onGoogleMfaRequired={handleGoogleMfaRequired} />}
@@ -517,7 +510,7 @@ export default function Login() {
               Use pages exist in this app yet, so these are plain text rather
               than links to nowhere. */}
           <div className="right-legal">
-            <span>© {new Date().getFullYear()} AltiusNxt Technologies Pvt. Ltd.</span>
+            <span>© {new Date().getFullYear()} Profimax</span>
             <span className="right-legal-sep">|</span>
             <span>Privacy Policy</span>
             <span className="right-legal-sep">|</span>

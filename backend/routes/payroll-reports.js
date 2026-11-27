@@ -63,7 +63,7 @@ function streamPdf(res, filename, buildFn) {
 }
 
 function drawLetterhead(doc, empName, empCode, title) {
-  const company = process.env.COMPANY_NAME || 'AltiusNxt';
+  const company = process.env.COMPANY_NAME || 'Profimax';
   doc.font('Helvetica-Bold').fontSize(16).text(company, { align: 'center' });
   doc.font('Helvetica').fontSize(11).text(title, { align: 'center' });
   doc.moveDown();

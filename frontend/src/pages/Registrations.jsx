@@ -216,8 +216,8 @@ function ConfirmModal({ employee, onClose, onConfirmed }) {
   }, [employee._id]);
 
   // Refetch the suggested Employee ID whenever the Company changes. The
-  // backend uses a per-company prefix (NXT for AltiusNxt, ATL for Altius
-  // Technology, …) so each company has its own sequence. The suggestion
+  // backend uses a per-company prefix (20PM for Profimax) so each company
+  // has its own sequence. The suggestion
   // only updates the field if it's empty or still matches an older suggestion
   // — once the admin types a custom value, we leave it alone.
   const [lastSuggested, setLastSuggested] = useState('');
@@ -343,7 +343,7 @@ function ConfirmModal({ employee, onClose, onConfirmed }) {
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">Company Name</label>
                 <select value={form.companyName} onChange={e => setForm({...form, companyName: e.target.value})} className="w-full bg-white border border-slate-300 text-slate-900 px-3 py-2.5 rounded-xl text-base focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500">
                   <option value="">Select...</option>
-                  <option>Altius Technology</option><option>AltiusNxt</option><option>DTLP</option>
+                  <option>Profimax</option>
                 </select>
               </div>
               <div>

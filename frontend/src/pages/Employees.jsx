@@ -60,9 +60,9 @@ function formatAddress(parts, legacyText) {
   return lines.map((l, i) => <span key={i} className="block">{l}</span>);
 }
 
-// Company list must match the backend COMPANY_PREFIXES in
+// Company list must match the backend GENERATORS in
 // backend/utils/employeeId.js — keeps the per-company ID sequence working.
-const COMPANIES = ['AltiusNxt', 'Altius Technology', 'DTLP'];
+const COMPANIES = ['Profimax'];
 
 // Employment status options + their display metadata. Notice Period keeps
 // login access; everything else (other than Active) revokes it.

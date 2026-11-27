@@ -979,7 +979,7 @@ router.post('/send-onboarding', authorize('admin', 'director', 'hr_admin'), asyn
     if (!email) return res.status(400).json({ success: false, message: 'Candidate email is required' });
 
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    const companyName = process.env.COMPANY_NAME || 'AltiusNxt';
+    const companyName = process.env.COMPANY_NAME || 'Profimax';
 
     const hrRes = await pool.query('SELECT first_name, last_name, email, phone FROM employees WHERE id = $1', [req.user._id]);
     const hrEmployee = hrRes.rows[0];

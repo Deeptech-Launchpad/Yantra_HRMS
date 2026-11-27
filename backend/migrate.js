@@ -49,6 +49,7 @@ const ORDER = [
   'migrate_rename_roles.js',             // rename roles: super_admin→admin, hr→director, employee→team_member
   'migrate_sessions.js',                 // attendance_sessions (per check-in/out pairs)
   'migrate_payroll_v2.js',               // payroll rebuild: templates, increments/arrears, versioned compliance settings, declaration windows, extended payslips
+  'migrate_payroll_zoho_parity.js',      // payroll_compliance_settings/salary_structures/payroll_payslips columns — ALTERs tables payroll_v2 just created, so it follows directly
   /* ── Everything below was on disk but not in this list ───────────────────
    *  A fresh install built from the list above produced 79 tables where a
    *  working installation has 112. Thirty-three were missing outright,
@@ -73,6 +74,23 @@ const ORDER = [
   'migrate_user_page.js',
   'migrate_privacy_prefs.js',
 
+  /* These five were also on disk but never added to ORDER. Each only touches
+   * tables that already exist by this point (employees, announcements,
+   * settings, employee_documents — all created above), so they need nothing
+   * from the sections below and are safe to run here. */
+  'migrate_dashboard_layout.js',         // employees.dashboard_layout
+  'migrate_report_email_config.js',      // settings.report_email_config
+  'migrate_announcement_image.js',       // announcements.image_url
+  'migrate_monthly_approval_reminder.js', // monthly_approval_reminders (references employees)
+  'migrate_employee_documents.js',       // employee_documents encryption/checksum columns + employees.document_folder
+
+  /* employee_stream_members.designation_id references designations(id),
+   * created just above by migrate_org_setup.js, so this follows Organisation
+   * directly rather than waiting for Access control. */
+  'migrate_employee_info_settings.js',   // employee_statuses, employee_id_rules/counters, employee_streams, kb_references, faqs, field/import-export/tabular permissions, extend_service_forms, custom_actions
+  'migrate_employee_information.js',     // employee_groups, approval_delegations, saved_views, list_column_prefs, employees.created_by/updated_by
+  'migrate_employee_records_extra.js',   // employee_work_experience, employee_dependents, employee_health_data, employee_vaccinations, record_approval_configs, pending_record_changes
+
   // Access control: roles, role_permissions, role_functions, administrators
   'migrate_rbac_roles.js',
   'migrate_access_control.js',
@@ -95,6 +113,7 @@ const ORDER = [
   'migrate_shift_model.js',              // working_days, weekend_source, shift_patterns
   'migrate_shift_rotation.js',
   'migrate_shift_change_requests.js',
+  'migrate_shift_groups.js',             // shift_groups, shift_group_members (references employees) + shift_roster.reason — needs shift_roster from migrate_final.js above
 
   // Attendance
   'migrate_attendance_config.js',

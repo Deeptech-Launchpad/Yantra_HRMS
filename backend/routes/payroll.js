@@ -1312,7 +1312,7 @@ router.post('/admin/payslips/:id/correct', authorize(...PAYROLL_ADMIN), logAudit
  * ══════════════════════════════════════════════════════════════════════ */
 
 function renderPayslipDoc(doc, p) {
-  const company = process.env.COMPANY_NAME || 'AltiusNxt';
+  const company = process.env.COMPANY_NAME || 'Profimax';
   doc.font('Helvetica-Bold').fontSize(16).text(company, { align: 'center' });
   doc.font('Helvetica').fontSize(10).text('Payslip', { align: 'center' });
   doc.moveDown();
@@ -1369,7 +1369,7 @@ async function buildPayslipPdfBuffer(payslip) {
 }
 
 function buildLockEmailHtml(p) {
-  const company = process.env.COMPANY_NAME || 'AltiusNxt';
+  const company = process.env.COMPANY_NAME || 'Profimax';
   return `<div style="font-family:sans-serif;max-width:560px;margin:0 auto">
     <h2 style="color:#0f172a">${company} — Payslip Ready</h2>
     <p>Hi ${p.first_name || ''},</p>

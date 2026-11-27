@@ -115,7 +115,7 @@ const sendOnboardingEmail = async ({ to, candidateName, dueDate, registrationLin
   // by self-onboarding flows and an attacker-controlled name field would
   // otherwise execute as HTML in the recipient's inbox.
   const safeCandidate = escapeHtml(candidateName || 'Candidate');
-  const safeCompany   = escapeHtml(companyName  || 'AltiusNxt');
+  const safeCompany   = escapeHtml(companyName  || 'Profimax');
   const safeHrName    = escapeHtml(hrName       || 'HR Team');
   const safeHrEmail   = escapeHtml(hrEmail      || 'hr@company.com');
   const safeHrPhone   = escapeHtml(hrPhone || '');
@@ -238,7 +238,7 @@ const sendOnboardingEmail = async ({ to, candidateName, dueDate, registrationLin
 
   // Header-safe versions of the display name + subject. CR/LF in either
   // would be interpreted as header separators and could inject Bcc.
-  const headerSafeCompany = String(companyName || 'AltiusNxt').replace(/[\r\n"<>]+/g, ' ').slice(0, 80);
+  const headerSafeCompany = String(companyName || 'Profimax').replace(/[\r\n"<>]+/g, ' ').slice(0, 80);
   const subject = `Complete Your Employee Onboarding Process – ${headerSafeCompany}`.replace(/[\r\n]+/g, ' ').slice(0, 998);
   const recipients = sanitizeRecipients(to);
   if (recipients.length === 0) {
@@ -716,7 +716,7 @@ const sendCheckOutReminderEmail = async ({ to, employeeName, subject, body }) =>
   await transporter.sendMail({
     from: `"${process.env.COMPANY_NAME || 'NXT People'}" <${process.env.EMAIL_USER}>`,
     to: sanitizeRecipients(to),
-    subject: 'ALTIUSNXT – End-of-Day Check-Out and Daily Production Report Submission',
+    subject: `${(process.env.COMPANY_NAME || 'Profimax').toUpperCase()} – End-of-Day Check-Out and Daily Production Report Submission`,
     html,
     text: `Hello ${safeEmployeeName},\n\nAs you complete your workday, please ensure the following actions are completed:\n\n✅ Check-Out from the HRMS Portal\n✅ Update Your Report — Click the button below\n✅ Record completed tasks and key updates for the day.\n\nCheck Out Now: ${checkOutLink}\n\nYour daily updates help improve team visibility, productivity tracking, and work planning.\n\nThank you for your cooperation.\n\nRegards,\nNXT People\nYour HR Management System`,
   });

@@ -123,7 +123,7 @@ export default function Sidebar() {
           line up across the top of the page instead of the logo block
           running taller than the "My Space" row beside it. */}
       <div className="flex items-center justify-center h-[48px] flex-shrink-0 border-b border-white/10">
-        <img src="/favicon.png" alt="NxtPeople" className="w-8 h-8 object-contain rounded-lg" />
+        <img src="/favicon.png" alt="Yantra24x7" className="w-8 h-8 object-contain rounded-lg" />
       </div>
 
       {/* Main nav — HOME is the first item, flush to the top of the nav list. */}

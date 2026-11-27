@@ -473,7 +473,7 @@ router.post('/generate-link', async (req, res) => {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: `Welcome to ${process.env.COMPANY_NAME || 'AltiusNxt'} - Onboarding Preboard Link`,
+      subject: `Welcome to ${process.env.COMPANY_NAME || 'Profimax'} - Onboarding Preboard Link`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
           <h2 style="color: #0f172a; margin-bottom: 20px;">Welcome!</h2>
@@ -515,7 +515,7 @@ router.post('/generate-links-bulk', async (req, res) => {
   }
 
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-  const companyName = process.env.COMPANY_NAME || 'AltiusNxt';
+  const companyName = process.env.COMPANY_NAME || 'Profimax';
   const results = [];
 
   for (const email of emails) {

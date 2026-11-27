@@ -36,7 +36,7 @@ export default function ImportUsersDialog({ isUser, onClose, onImported }) {
   const template = () => {
     const ws = XLSX.utils.aoa_to_sheet([
       COLUMNS.map(([, label]) => label),
-      ['ANXT2600164', 'Priya', 'R', 'priya.r@altiusnxt.com', 'team_member', '01/09/2026', 'WFH', 'Software'],
+      ['20PM0001', 'Priya', 'R', 'priya.r@yantra24x7.com', 'team_member', '01/09/2026', 'WFH', 'Software'],
     ]);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Users');

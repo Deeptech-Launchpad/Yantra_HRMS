@@ -1,4 +1,4 @@
-/* ── Login page styles (AltiusNxt "Nxt People" design) ────────────────────
+/* ── Login page styles (Yantra24x7 "Yantra HRMS" design) ──────────────────
    Every selector is scoped under `.nxt-login` so these styles only apply to
    the login screen and never leak into the rest of the app. */
 
@@ -53,8 +53,8 @@
   margin: -25px 0 20px 20px; position: relative; z-index: 1;
 }
 .nxt-login .logo-wrap img {
-  /* Sized and positioned to closely match where the AltiusNxt mark
-     already sits in the shared background photo, so this crisp copy
+  /* Sized and positioned to closely match where the Yantra24x7 mark
+     already sits in the shared background image, so this crisp copy
      masks that one rather than appearing as a second logo. */
   height: 150px; width: auto; display: block;
   /* Layered glow (not a brightness/colour filter) so the mark pops
