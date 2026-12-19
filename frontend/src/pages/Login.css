@@ -1,14 +1,23 @@
-/* ── Login page styles (Yantra24x7 "Yantra HRMS" design) ──────────────────
-   Every selector is scoped under `.nxt-login` so these styles only apply to
-   the login screen and never leak into the rest of the app. */
+/* ── Login page styles (Yantra24x7 HRMS) ───────────────────────────────────
+   Design language: the brand's own signal mark brought to life as a
+   slow-sweeping radar at the centre of the page, with a frosted glass
+   sign-in card floating on top of it — a single full-bleed canvas, not a
+   split-screen template. Every selector is scoped under `.nxt-login`. */
 
 .nxt-login {
-  --green: #4a7a2c;
-  --green-dark: #3b6122;
+  --orange: #f5821f;
+  --orange-dark: #c2570a;
+  --orange-light: #ffb067;
+  --ink: #0e0e11;
+  --panel: #1a1a1e;
+  --divider: #28282e;
   --login-font: 'DM Sans', system-ui, sans-serif;
   font-family: var(--login-font);
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+  height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: radial-gradient(1400px circle at 50% 28%, #232327 0%, #19191c 45%, var(--ink) 100%);
+  color: #fff;
 }
 .nxt-login,
 .nxt-login *,
@@ -20,237 +29,264 @@
 .nxt-login ul,
 .nxt-login li { margin: 0; padding: 0; }
 
-/* Single shared photo across both panels — this is what guarantees the
-   two halves meet with no seam/discontinuity at the boundary, regardless
-   of viewport aspect ratio (independent per-panel crops of the same image
-   only line up perfectly at one exact aspect ratio; a shared background
-   lines up at every size since both panels read the same coordinate
-   space). The logo is rendered as its own element (see .logo-wrap) so its
-   visibility no longer depends on how this background happens to crop. */
-.nxt-login .page {
-  display: flex; min-height: 100vh;
-  /* Anchored left so the logo (baked into the photo, near its left edge)
-     never gets cropped off at viewport aspect ratios narrower than the
-     source photo — any unavoidable cropping falls on the right side. */
-  background: url('/login-split-bg.png') left center / cover no-repeat;
-  background-color: #0b0e1f;
+/* ── Top bar ───────────────────────────────────────────────────────────── */
+.nxt-login .topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 40px 16px; border-bottom: 3px solid var(--divider);
+  position: relative; z-index: 2; flex-shrink: 0;
+}
+.nxt-login .topbar-brand { display: flex; align-items: center; gap: 12px; }
+.nxt-login .brand-chip { display: inline-flex; align-items: center; }
+.nxt-login .brand-chip img { height: 32px; width: auto; display: block; }
+.nxt-login .topbar-chip { padding: 10px 18px; border-radius: 12px; }
+.nxt-login .topbar-chip img { height: 36px; }
+.nxt-login .topbar-right { display: flex; align-items: center; gap: 22px; }
+.nxt-login .topbar-right .status-line,
+.nxt-login .topbar-right .clock-badge { margin-bottom: 0; }
+
+/* ── Hero — two full-height panels (brand story + radar/card), filling the
+   viewport edge to edge instead of floating as a small centred block. ── */
+.nxt-login .hero {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  display: flex; flex-direction: row;
 }
 
-/* ── Left panel — readability comes from one smooth, edge-to-edge
-   gradient (no bounded box anywhere) plus the text's own shadows. ── */
-.nxt-login .left {
-  width: 50%; min-width: 460px; flex-shrink: 0;
-  background: linear-gradient(90deg, rgba(6,9,24,0.38) 0%, rgba(6,9,24,0.24) 45%, rgba(6,9,24,0.1) 75%, rgba(6,9,24,0.04) 100%);
-  display: flex; flex-direction: column;
-  padding: 36px 36px 36px 68px; position: relative; overflow: hidden;
-}
-.nxt-login .geo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.nxt-login .geo-1 { position: absolute; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(124,179,66,0.16) 0%, transparent 65%); top: -80px; right: -80px; }
-.nxt-login .geo-2 { position: absolute; width: 200px; height: 200px; background: linear-gradient(135deg, rgba(92,150,54,0.10), transparent); bottom: 120px; left: -60px; border-radius: 40px; transform: rotate(30deg); }
-.nxt-login .geo-3 { position: absolute; width: 160px; height: 160px; border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; bottom: 60px; right: -40px; transform: rotate(15deg); }
-.nxt-login .logo-wrap {
-  display: inline-flex; align-items: center; width: fit-content;
-  margin: -25px 0 20px 20px; position: relative; z-index: 1;
-}
-.nxt-login .logo-wrap img {
-  /* Sized and positioned to closely match where the Yantra24x7 mark
-     already sits in the shared background image, so this crisp copy
-     masks that one rather than appearing as a second logo. */
-  height: 150px; width: auto; display: block;
-  /* Layered glow (not a brightness/colour filter) so the mark pops
-     against the photo without altering its own colours. */
-  filter:
-    drop-shadow(0 0 2px rgba(255,255,255,0.75))
-    drop-shadow(0 0 10px rgba(255,255,255,0.35))
-    drop-shadow(0 2px 10px rgba(0,0,0,0.4));
-}
-.nxt-login .left-body {
-  flex: 1; position: relative; z-index: 1;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.nxt-login .left-divider { display: none; }
-.nxt-login .access-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #22d3ee; margin-bottom: 15px; text-shadow: 0 1px 4px rgba(0,0,0,0.65), 0 1px 14px rgba(0,0,0,0.5); }
-.nxt-login .app-name { font-size: 36px; font-weight: 800; color: #fff; line-height: 1.22; letter-spacing: -0.5px; margin-bottom: 15px; text-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 4px 22px rgba(0,0,0,0.5); }
-.nxt-login .app-name-accent { color: #7fe08a; }
-.nxt-login .app-subtext { font-size: 15.5px; font-weight: 500; color: rgba(255,255,255,0.92); line-height: 1.5; max-width: 400px; margin-bottom: 30px; text-shadow: 0 1px 4px rgba(0,0,0,0.6), 0 2px 16px rgba(0,0,0,0.45); }
-.nxt-login .red-rule { display: none; }
-.nxt-login .feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
-.nxt-login .feature-item { display: flex; align-items: flex-start; gap: 14px; line-height: 1.4; }
-.nxt-login .feat-icon {
-  color: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-  width: 52px; height: 52px; border-radius: 14px; margin-top: 1px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-}
-.nxt-login .feature-item:nth-child(1) .feat-icon { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
-.nxt-login .feature-item:nth-child(2) .feat-icon { background: linear-gradient(145deg, #5c9636, #3b6122); }
-.nxt-login .feat-text { display: flex; flex-direction: column; gap: 2px; }
-.nxt-login .feat-title { font-size: 15.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6), 0 2px 14px rgba(0,0,0,0.45); }
-.nxt-login .feat-desc { font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.6), 0 1px 10px rgba(0,0,0,0.4); }
-.nxt-login .left-bottom { position: relative; z-index: 1; }
-.nxt-login .bottom-divider { height: 1px; background: rgba(255,255,255,0.14); margin-bottom: 16px; }
-.nxt-login .suite-label { font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
-.nxt-login .suite-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.nxt-login .suite-chip { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 4px 10px; font-family: var(--login-font); backdrop-filter: blur(4px); }
-.nxt-login .suite-chip.active { color: #c3e8a8; background: rgba(127,185,79,0.22); border-color: rgba(127,185,79,0.4); }
-.nxt-login a.suite-chip { text-decoration: none; cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
-.nxt-login a.suite-chip:hover { color: rgba(255,255,255,0.95); background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); }
-.nxt-login .left-foot { font-size: 11px; color: rgba(255,255,255,0.45); }
-
-/* ── Right panel — soft light wash over the shared photo, for card
-   contrast (the photo itself comes from .page, behind this). ── */
-.nxt-login .right {
-  flex: 1; position: relative; display: flex; padding: 36px; overflow-y: auto;
-  background: linear-gradient(100deg, #fdfefe 0%, #fdfefe 34%, rgba(253,254,254,0.72) 54%, rgba(253,254,254,0.3) 100%);
-}
-.nxt-login .right-content {
-  /* Nudged above true vertical center (into the white space above, so
-     the branded mug stays visible below) and slightly left (into the
-     open space between the two panels). */
-  margin: auto auto auto auto;
-  transform: translate(-13%, -9%);
-  width: 100%; max-width: 440px;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(15,23,42,0.10), 0 4px 14px rgba(15,23,42,0.05);
-  padding: 40px 36px 32px;
-  position: relative; z-index: 1;
+.nxt-login .hero-left {
+  position: relative; flex: 1.15; min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(40px, 9vh, 100px) clamp(28px, 5vw, 60px) clamp(24px, 5vh, 56px);
 }
 
-/* Decorative pull-quote, upper-right of the right panel */
-.nxt-login .right-quote {
-  position: absolute; top: 34px; right: 40px; z-index: 1;
-  max-width: 260px; text-align: right;
+/* Positioned independently of the hero-left/hero-right flex split, so it can
+   be nudged without shifting the sign-in card. */
+.nxt-login .hero-divider {
+  position: absolute; top: 0; bottom: 0; left: 51%; width: 3px;
+  background: var(--divider); z-index: 1; pointer-events: none;
 }
-.nxt-login .right-quote p {
-  font-family: Georgia, 'Times New Roman', serif; font-style: italic;
-  font-size: 17px; font-weight: 600; color: #1e293b; line-height: 1.35;
+.nxt-login .hero-left-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 60% 45%, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 60% 45%, black, transparent 75%);
 }
-.nxt-login .right-quote-rule {
-  height: 2px; width: 100%; margin: 8px 0 6px;
-  background: linear-gradient(90deg, #3b82f6, #5c9636);
-  border-radius: 2px;
-}
-.nxt-login .right-quote-attr { font-size: 13px; font-weight: 600; color: #64748b; font-style: italic; }
+.nxt-login .hero-left-content { position: relative; z-index: 1; width: 100%; max-width: 520px; }
 
-/* Footer: copyright + Privacy Policy + Terms of Use, one group, bottom
-   of the right panel. Nudged in from the right edge (rather than pinned
-   to it) and set in a darker slate so it reads clearly against the
-   bright photo. */
-.nxt-login .right-legal {
-  position: absolute; bottom: 20px; right: 90px; z-index: 1;
-  font-size: 12.5px; color: #334155; font-weight: 500; display: flex; align-items: center; gap: 8px;
-}
-.nxt-login .right-legal-sep { color: #94a3b8; }
-
-@media (max-width: 1100px) {
-  .nxt-login .right-quote { display: none; }
+.nxt-login .hero-right {
+  position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding: clamp(20px, 4vh, 48px) clamp(20px, 4vw, 48px) clamp(20px, 4vh, 48px) clamp(28px, 5vw, 60px);
 }
 
-.nxt-login .step-title { font-size: 27px; font-weight: 800; color: #0f172a; letter-spacing: -0.4px; margin-bottom: 6px; text-align: center; }
-.nxt-login .step-sub { font-size: 14.5px; color: #64748b; margin-bottom: 28px; text-align: center; }
+.nxt-login .card-wrap { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.nxt-login .radar {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 80vw); aspect-ratio: 1; pointer-events: none; z-index: 0;
+  mask-image: radial-gradient(circle, black 0%, black 50%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 50%, transparent 82%);
+}
+.nxt-login .radar-ring { position: absolute; inset: 0; margin: auto; border-radius: 50%; border: 1px solid rgba(245,130,31,0.1); }
+.nxt-login .r1 { width: 100%; height: 100%; border-color: rgba(245,130,31,0.06); }
+.nxt-login .r2 { width: 75%; height: 75%; border-color: rgba(245,130,31,0.1); }
+.nxt-login .r3 { width: 50%; height: 50%; border-color: rgba(245,130,31,0.15); }
+.nxt-login .r4 { width: 25%; height: 25%; border-color: rgba(245,130,31,0.22); animation: nxt-ring-pulse 3.4s ease-in-out infinite; }
+@keyframes nxt-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+.nxt-login .radar-sweep {
+  position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(245,130,31,0) 0deg, rgba(245,130,31,0.18) 2deg, rgba(245,130,31,0) 26deg);
+  animation: nxt-radar-spin 6.5s linear infinite;
+}
+@keyframes nxt-radar-spin { to { transform: rotate(360deg); } }
+
+.nxt-login .eyebrow {
+  display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--orange-light); margin-bottom: clamp(12px, 2.2vh, 22px);
+}
+.nxt-login .live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 9px; flex-shrink: 0;
+  animation: nxt-live-pulse 2s infinite;
+}
+@keyframes nxt-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245,130,31,0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(245,130,31,0); }
+  100% { box-shadow: 0 0 0 0 rgba(245,130,31,0); }
+}
+.nxt-login .headline { font-size: clamp(32px, 5.6vh, 56px); font-weight: 800; line-height: 1.15; letter-spacing: -0.8px; color: #fff; margin-bottom: clamp(10px, 1.8vh, 18px); }
+.nxt-login .headline-accent { color: var(--orange-light); }
+.nxt-login .subtext { font-size: clamp(15px, 2.2vh, 19px); font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: clamp(28px, 4.6vh, 44px); }
+
+.nxt-login .feature-list { display: flex; flex-direction: column; gap: clamp(18px, 3.2vh, 30px); }
+.nxt-login .feature-item { display: flex; align-items: flex-start; gap: 16px; }
+.nxt-login .feature-icon {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px; margin-top: 1px;
+  background: rgba(245,130,31,0.12); border: 1px solid rgba(245,130,31,0.26);
+  color: var(--orange-light); display: flex; align-items: center; justify-content: center;
+}
+.nxt-login .feature-text { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+.nxt-login .feature-title { font-size: 16px; font-weight: 700; color: #fff; }
+.nxt-login .feature-desc { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.5); line-height: 1.55; max-width: 420px; }
+
+/* ── Glass sign-in card ────────────────────────────────────────────────── */
+.nxt-login .auth-card {
+  position: relative; z-index: 1; width: 100%; max-width: 500px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border-radius: 24px;
+  padding: clamp(32px, 5.4vh, 52px) clamp(36px, 4vw, 52px) clamp(26px, 4vh, 40px);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.nxt-login .brand-rule { display: block; width: 52px; height: 4px; background: var(--orange); border-radius: 2px; margin: 0 auto clamp(18px, 2.6vh, 28px); }
+.nxt-login .step-title { font-size: clamp(27px, 3.6vh, 32px); font-weight: 800; color: #fff; letter-spacing: -0.4px; margin-bottom: 8px; text-align: center; }
+.nxt-login .step-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: clamp(22px, 3vh, 32px); text-align: center; }
 
 .nxt-login .email-back {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-  font-size: 13px; font-weight: 500; color: #64748b;
+  font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.55);
   border-radius: 100px; padding: 5px 12px 5px 8px;
-  margin-bottom: 20px; cursor: pointer; background: none; border: none;
+  margin-bottom: 14px; cursor: pointer; background: none; border: none;
   font-family: var(--login-font); transition: color .15s;
 }
-.nxt-login .email-back:hover { color: #1c1c2e; }
+.nxt-login .email-back:hover { color: #fff; }
 .nxt-login .email-back-addr {
-  font-weight: 600; color: #334155;
+  font-weight: 600; color: #fff;
   max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-.nxt-login .welcome-block { margin-bottom: 24px; text-align: center; }
-.nxt-login .welcome-title { font-size: 27px; font-weight: 800; color: #0f172a; letter-spacing: -0.4px; margin-bottom: 6px; }
-.nxt-login .welcome-sub { font-size: 14.5px; color: #64748b; }
+.nxt-login .welcome-block { margin-bottom: clamp(18px, 2.6vh, 28px); text-align: center; }
+.nxt-login .welcome-title { font-size: clamp(27px, 3.6vh, 32px); font-weight: 800; color: #fff; letter-spacing: -0.4px; margin-bottom: 8px; }
+.nxt-login .welcome-sub { font-size: 16px; color: rgba(255,255,255,0.6); }
 
-.nxt-login .form { display: flex; flex-direction: column; gap: 18px; }
-.nxt-login .field { display: flex; flex-direction: column; gap: 7px; }
+.nxt-login .form { display: flex; flex-direction: column; gap: 22px; }
+.nxt-login .field { display: flex; flex-direction: column; gap: 9px; }
 .nxt-login .label-row { display: flex; align-items: center; justify-content: space-between; }
-.nxt-login label { font-size: 13.5px; font-weight: 700; color: #1e293b; }
+.nxt-login label { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.85); letter-spacing: 0.1px; }
+
+/* Underline-style inputs on glass, in place of boxed/pill fields. */
 .nxt-login input[type=text],
 .nxt-login input[type=email],
 .nxt-login input[type=password] {
-  width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-  font-size: 14.5px; color: #0f172a; background: #fff; outline: none; font-family: var(--login-font);
-  transition: border-color .15s, box-shadow .15s;
+  width: 100%; padding: 15px 4px; border: none; border-bottom: 2px solid rgba(255,255,255,0.22); border-radius: 0;
+  font-size: 17px; color: #fff; background: transparent; outline: none; font-family: var(--login-font);
+  transition: border-color .15s;
 }
 .nxt-login input[type=email] {
-  padding-left: 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: 13px center;
+  padding-left: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 0 center;
 }
-.nxt-login input::placeholder { color: #94a3b8; }
-.nxt-login input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3.5px rgba(59,130,246,0.14); }
-.nxt-login .forgot-btn { font-size: 12px; font-weight: 600; color: #4a7a2c; background: none; border: none; cursor: pointer; padding: 0; font-family: var(--login-font); }
+.nxt-login input::placeholder { color: rgba(255,255,255,0.35); }
+.nxt-login input:focus { border-bottom-color: var(--orange); }
+.nxt-login .forgot-btn { font-size: 13px; font-weight: 600; color: var(--orange-light); background: none; border: none; cursor: pointer; padding: 0; font-family: var(--login-font); }
 
 .nxt-login .pw-wrap { position: relative; }
-.nxt-login .pw-wrap input { padding-right: 44px; }
-.nxt-login .pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #94a3b8; padding: 4px; display: flex; align-items: center; }
-.nxt-login .pw-toggle:hover { color: #334155; }
+.nxt-login .pw-wrap input { padding-right: 32px; }
+.nxt-login .pw-toggle { position: absolute; right: 0; bottom: 10px; background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.4); padding: 4px; display: flex; align-items: center; }
+.nxt-login .pw-toggle:hover { color: #fff; }
 
+/* Pill-shaped CTA in the brand's orange gradient, with a radar-ping hover. */
 .nxt-login .submit-btn {
-  width: 100%; padding: 13px 20px; background: linear-gradient(145deg, #5c9636, #3b6122); color: #fff; border: none; border-radius: 12px;
-  font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: var(--login-font); min-height: 48px;
+  position: relative;
+  width: 100%; padding: 17px 26px; background: linear-gradient(145deg, var(--orange), var(--orange-dark)); color: #fff; border: none; border-radius: 999px;
+  font-size: 16.5px; font-weight: 700; cursor: pointer; font-family: var(--login-font); min-height: 56px;
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  box-shadow: 0 6px 16px rgba(74,122,44,0.28);
-  transition: background .15s, box-shadow .15s, transform .1s;
+  box-shadow: 0 10px 22px rgba(194,87,10,0.35);
+  transition: box-shadow .15s, transform .1s, filter .15s;
 }
-.nxt-login .submit-btn:hover:not(:disabled) { filter: brightness(0.93); box-shadow: 0 8px 22px rgba(74,122,44,0.4); transform: translateY(-1px); }
+.nxt-login .submit-btn::after {
+  content: ''; position: absolute; inset: 0; border-radius: 999px; border: 2px solid rgba(245,130,31,0.55);
+  opacity: 0; pointer-events: none;
+}
+.nxt-login .submit-btn:hover:not(:disabled)::after { animation: nxt-btn-ping 0.85s ease-out; }
+@keyframes nxt-btn-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+.nxt-login .submit-btn:hover:not(:disabled) { filter: brightness(1.05); box-shadow: 0 12px 28px rgba(194,87,10,0.48); transform: translateY(-1px); }
 .nxt-login .submit-btn:active:not(:disabled) { transform: translateY(1px); }
 .nxt-login .submit-btn:disabled { opacity: .7; cursor: not-allowed; }
 
-.nxt-login .or-divider { display: flex; align-items: center; gap: 12px; color: #94a3b8; font-size: 12px; margin: 20px 0; }
+.nxt-login .or-divider { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.35); font-size: 13px; margin: 16px 0; }
 .nxt-login .or-divider::before,
-.nxt-login .or-divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+.nxt-login .or-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.14); }
 
-.nxt-login .msg-error { font-size: 13px; color: #e63329; background: rgba(230,51,41,0.06); padding: 8px 12px; border-radius: 8px; }
-.nxt-login .msg-success { font-size: 13px; color: #059669; background: rgba(5,150,105,0.07); padding: 8px 12px; border-radius: 8px; }
+.nxt-login .msg-error { font-size: 13.5px; color: #fca5a5; background: rgba(230,51,41,0.14); padding: 10px 14px; border-radius: 8px; }
+.nxt-login .msg-success { font-size: 13.5px; color: #6ee7b7; background: rgba(5,150,105,0.16); padding: 10px 14px; border-radius: 8px; }
 
 .nxt-login .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: nxt-spin .7s linear infinite; }
 .nxt-login .spinner-dark { border-color: rgba(0,0,0,0.15); border-top-color: #334155; }
 @keyframes nxt-spin { to { transform: rotate(360deg); } }
 
-.nxt-login .right-foot { margin-top: 32px; font-size: 12px; color: #94a3b8; text-align: center; }
-.nxt-login .right-foot a { color: #2563eb; font-weight: 600; text-decoration: underline; }
+.nxt-login .right-foot { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; }
+.nxt-login .right-foot a { color: var(--orange-light); font-weight: 600; text-decoration: underline; }
 
 /* Info / status block (pending, accept terms, check-inbox, etc.) */
-.nxt-login .info-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: left; }
-.nxt-login .info-card.warn { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.25); }
-.nxt-login .info-card-title { font-size: 12px; font-weight: 600; color: #b45309; margin-bottom: 6px; }
-.nxt-login .info-list { list-style: disc; padding-left: 18px; color: #64748b; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
-.nxt-login .terms-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: left; font-size: 13px; color: #64748b; line-height: 1.55; max-height: 160px; overflow-y: auto; margin-bottom: 16px; }
-.nxt-login .status-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.nxt-login .info-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 18px; text-align: left; }
+.nxt-login .info-card.warn { background: rgba(245,158,11,0.09); border-color: rgba(245,158,11,0.3); }
+.nxt-login .info-card-title { font-size: 13px; font-weight: 700; color: #fcd34d; margin-bottom: 8px; }
+.nxt-login .info-list { list-style: disc; padding-left: 18px; color: rgba(255,255,255,0.65); font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+.nxt-login .terms-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 18px; text-align: left; font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; max-height: 160px; overflow-y: auto; margin-bottom: 18px; }
+.nxt-login .status-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
 
 /* MFA code input */
-.nxt-login .mfa-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 18px; font-family: ui-monospace, monospace; letter-spacing: 0.35em; text-align: center; color: #0f172a; outline: none; transition: border-color .15s, box-shadow .15s; }
-.nxt-login .mfa-input:focus { border-color: #5c9636; box-shadow: 0 0 0 3px rgba(92,150,54,0.12); }
-.nxt-login .link-btn { background: none; border: none; cursor: pointer; color: #4a7a2c; font-size: 12.5px; font-weight: 500; font-family: var(--login-font); padding: 0; margin-top: 16px; }
+.nxt-login .mfa-input { width: 100%; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 14px; font-size: 20px; font-family: ui-monospace, monospace; letter-spacing: 0.35em; text-align: center; color: #fff; background: rgba(255,255,255,0.04); outline: none; transition: border-color .15s, box-shadow .15s; }
+.nxt-login .mfa-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245,130,31,0.18); }
+.nxt-login .link-btn { background: none; border: none; cursor: pointer; color: var(--orange-light); font-size: 13px; font-weight: 500; font-family: var(--login-font); padding: 0; margin-top: 18px; }
 
-@media (max-width: 768px) {
-  .nxt-login .page { flex-direction: column; background: none; }
-  .nxt-login .left {
-    width: 100%; min-width: 0; padding: 28px 24px 24px;
-    background:
-      linear-gradient(90deg, rgba(6,9,24,0.3) 0%, rgba(6,9,24,0.18) 100%),
-      url('/login-split-bg.png') left center / cover no-repeat;
+/* ── Status line + live clock (shared by topbar) ──────────────────────── */
+.nxt-login .status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.55); }
+.nxt-login .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 6px rgba(52,211,153,0.7); flex-shrink: 0; }
+.nxt-login .clock-badge { display: flex; align-items: baseline; gap: 9px; }
+.nxt-login .clock-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px rgba(245,130,31,0.8); align-self: center; }
+.nxt-login .clock-time { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; }
+.nxt-login .clock-colon { animation: nxt-blink 1s steps(1) infinite; }
+@keyframes nxt-blink { 50% { opacity: 0.25; } }
+.nxt-login .clock-date { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.4); }
+
+/* ── Page footer ───────────────────────────────────────────────────────── */
+.nxt-login .pagefoot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 36px; border-top: 3px solid var(--divider);
+  font-size: 11.5px; color: rgba(255,255,255,0.35); font-weight: 500;
+  position: relative; z-index: 1; flex-shrink: 0;
+}
+.nxt-login .pagefoot-legal { display: flex; align-items: center; gap: 8px; }
+.nxt-login .dot-sep { color: rgba(255,255,255,0.18); }
+
+/* Short windows (lots of browser chrome, small laptops) — drop the least
+   essential hero copy before anything gets tight. */
+@media (max-height: 680px) {
+  .nxt-login .feature-list { display: none; }
+  .nxt-login .subtext { display: none; }
+  .nxt-login .eyebrow { margin-bottom: 4px; }
+  .nxt-login .headline { margin-bottom: 0; }
+}
+@media (max-height: 560px) {
+  .nxt-login .hero-left { display: none; }
+}
+
+@media (max-width: 900px) {
+  .nxt-login .hero { flex-direction: column; }
+  .nxt-login .hero-divider { display: none; }
+  .nxt-login .hero-left {
+    flex: 0 0 auto; border-bottom: 3px solid var(--divider);
+    justify-content: center; text-align: center; padding: clamp(14px, 2.6vh, 24px) 24px;
   }
-  .nxt-login .logo-wrap img { height: 44px; }
-  .nxt-login .left-bottom { display: none; }
-  .nxt-login .app-name { font-size: 24px; }
-  .nxt-login .app-subtext { font-size: 13.5px; margin-bottom: 20px; }
-  .nxt-login .right {
-    padding: 20px; flex-direction: column;
-    background:
-      linear-gradient(100deg, #fdfefe 0%, #fdfefe 34%, rgba(253,254,254,0.72) 54%, rgba(253,254,254,0.3) 100%),
-      url('/login-split-bg.png') right center / cover no-repeat;
-  }
-  .nxt-login .right-content { margin: auto; transform: none; max-width: 100%; padding: 28px 22px; }
-  .nxt-login .right-quote { display: none; }
-  .nxt-login .right-legal {
-    position: static; margin-top: 24px;
-    flex-wrap: wrap; justify-content: center; text-align: center;
-  }
+  .nxt-login .hero-left-content { text-align: center; max-width: 520px; margin: 0 auto; }
+  .nxt-login .feature-list { display: none; }
+  .nxt-login .subtext { margin-bottom: 0; }
+  .nxt-login .hero-right { flex: 1; min-height: 0; justify-content: center; padding: clamp(10px, 2vh, 24px) clamp(16px, 4vw, 40px); }
+}
+
+@media (max-width: 640px) {
+  .nxt-login .topbar { padding: 12px 18px; }
+  .nxt-login .topbar-right { gap: 12px; }
+  .nxt-login .clock-date { display: none; }
+  .nxt-login .headline { font-size: 28px; }
+  .nxt-login .subtext { font-size: 14px; }
+  .nxt-login .auth-card { padding: 28px 22px 24px; }
+  .nxt-login .pagefoot { padding: 14px 18px; flex-direction: column; gap: 6px; text-align: center; }
 }

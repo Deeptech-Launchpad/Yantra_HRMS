@@ -4,60 +4,90 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api from '../utils/api';
 import GoogleSignInButton from '../components/GoogleSignInButton';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Check, Clock, XCircle, CheckCircle2, Mail, CalendarCheck, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Check, Clock, XCircle, CheckCircle2, Mail, CalendarCheck, Palmtree, Users } from 'lucide-react';
 import './Login.css';
 
-/* ── Branding config (left panel) ─────────────────────────────────────────
+/* ── Branding config ───────────────────────────────────────────────────────
    Pure presentation — does not affect any auth logic. */
 const SUPPORT_EMAIL = 'hr@yantra24x7.com';
 const FEATURES = [
-  { icon: CalendarCheck, title: 'Attendance & Time Tracking', desc: 'Be on time. Stay in sync with your work.' },
-  { icon: Users,          title: 'Leave & Holiday Management', desc: 'Plan, apply, approve and manage effortlessly.' },
-];
-const SUITE = [
-  { name: 'HR', active: true },
+  { icon: CalendarCheck, title: 'Attendance, automatically', desc: 'Every check-in and check-out tracked in real time — no spreadsheets, no chasing.' },
+  { icon: Palmtree, title: 'Leave, without the back-and-forth', desc: 'Apply, approve and plan time off in a few clicks, holidays included.' },
+  { icon: Users, title: 'People records, always current', desc: 'One source of truth for every employee, role and reporting line.' },
 ];
 
 const Spinner = ({ dark }) => <span className={`spinner${dark ? ' spinner-dark' : ''}`} />;
 
-/* ── Left panel ────────────────────────────────────────────────────────── */
-const LeftPanel = () => (
-  <div className="left">
-    <div className="geo" aria-hidden="true">
-      <div className="geo-1" /><div className="geo-2" /><div className="geo-3" />
+/* Live clock — a literal nod to the Yantra24x7 "Profits round the clock…"
+   tagline, not just decoration. */
+function LiveClock() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const pad = (n) => String(n).padStart(2, '0');
+  return (
+    <div className="clock-badge">
+      <span className="clock-dot" />
+      <span className="clock-time">
+        {pad(now.getHours())}<span className="clock-colon">:</span>{pad(now.getMinutes())}<span className="clock-colon">:</span>{pad(now.getSeconds())}
+      </span>
+      <span className="clock-date">
+        {now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}
+      </span>
     </div>
-    {/* The Yantra24x7 logo is already part of the shared background image
-        (top-left), rather than a separate, independently movable element. */}
-    <div className="left-body">
-      <p className="access-label">Secure Workspace Access</p>
-      <h2 className="app-name">Empowering People.<br/>Enabling <span className="app-name-accent">Progress.</span></h2>
-      <p className="app-subtext">A smarter workplace for attendance, leave, people management and insights — all in one place.</p>
-      <ul className="feature-list">
-        {FEATURES.map(f => (
-          <li className="feature-item" key={f.title}>
-            <span className="feat-icon"><f.icon size={24} strokeWidth={2.2} /></span>
-            <span className="feat-text">
-              <span className="feat-title">{f.title}</span>
-              {f.desc && <span className="feat-desc">{f.desc}</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
+  );
+}
+
+/* ── Top bar ───────────────────────────────────────────────────────────── */
+const Topbar = () => (
+  <header className="topbar">
+    <div className="topbar-brand">
+      <div className="brand-chip topbar-chip"><img src="/logo-dark.png" alt="Yantra24x7" /></div>
     </div>
-    <div className="left-bottom">
-      <div className="bottom-divider" />
-      <p className="suite-label">Yantra24x7 HRMS</p>
-      <div className="suite-chips">
-        {SUITE.map(s =>
-          s.active
-            ? <span className="suite-chip active" key={s.name}>{s.name}</span>
-            : s.url
-              ? <a className="suite-chip" href={s.url} key={s.name}>{s.name}</a>
-              : <span className="suite-chip" key={s.name}>{s.name}</span>
-        )}
+    <div className="topbar-right">
+      <span className="status-line"><span className="status-dot" />All systems operational</span>
+      <LiveClock />
+    </div>
+  </header>
+);
+
+/* ── Hero — two full-height panels so the page fills the viewport edge to
+   edge: the brand story + feature list on the left, the brand's own signal
+   mark (radar) behind the sign-in card on the right. No floating island. */
+const Hero = ({ children }) => (
+  <main className="hero">
+    <div className="hero-left">
+      <div className="hero-left-bg" aria-hidden="true" />
+      <div className="hero-left-content">
+        <p className="eyebrow"><span className="live-dot" />Employee Workspace</p>
+        <h1 className="headline">Built to run <span className="headline-accent">round the clock.</span></h1>
+        <p className="subtext">One sign-in for attendance, leave and people management at Yantra24x7.</p>
+        <ul className="feature-list">
+          {FEATURES.map(({ icon: Icon, title, desc }) => (
+            <li className="feature-item" key={title}>
+              <span className="feature-icon"><Icon size={22} /></span>
+              <span className="feature-text">
+                <span className="feature-title">{title}</span>
+                <span className="feature-desc">{desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-  </div>
+    <div className="hero-divider" aria-hidden="true" />
+    <div className="hero-right">
+      <div className="card-wrap">
+        <div className="radar" aria-hidden="true">
+          <span className="radar-ring r1" /><span className="radar-ring r2" /><span className="radar-ring r3" /><span className="radar-ring r4" />
+          <span className="radar-sweep" />
+        </div>
+        <div className="auth-card">{children}</div>
+      </div>
+    </div>
+  </main>
 );
 
 /* ── STEP 1 — Email ────────────────────────────────────────────────────── */
@@ -90,8 +120,9 @@ function StepEmail({ onNext, onGoogleMfaRequired }) {
 
   return (
     <>
-      <h1 className="step-title">Welcome</h1>
-      <p className="step-sub">Sign in to your Yantra24x7 workspace</p>
+      <span className="brand-rule" aria-hidden="true" />
+      <h1 className="step-title">Sign in</h1>
+      <p className="step-sub">Enter your work email to continue</p>
 
       <form className="form" onSubmit={handleSubmit} noValidate>
         <div className="field">
@@ -261,7 +292,7 @@ function StepAccept({ email, firstName, setupToken, onBack }) {
         Hi{firstName ? ` ${firstName}` : ''}, your account has been approved. Please confirm to access the platform.
       </p>
       <div className="terms-box">
-        <p style={{ fontWeight: 600, color: '#334155', marginBottom: 6 }}>Platform Usage Agreement</p>
+        <p style={{ fontWeight: 600, color: '#f1f5f9', marginBottom: 6 }}>Platform Usage Agreement</p>
         By confirming access, you agree to use Yantra HRMS responsibly and in accordance with your organization's
         HR policies. All activity on this platform may be monitored and is subject to company guidelines. Your
         personal data will be processed as described in the company privacy policy.
@@ -479,45 +510,36 @@ export default function Login() {
 
   return (
     <div className="nxt-login">
-      <div className="page">
-        <LeftPanel />
-        <div className="right">
-          {/* Decorative pull-quote, purely presentational. */}
-          <div className="right-quote" aria-hidden="true">
-            <p>&ldquo;People are the<br/>power behind progress.&rdquo;</p>
-            <div className="right-quote-rule" />
-            <span className="right-quote-attr">– Yantra24x7</span>
-          </div>
-          <div className="right-content">
-            {step === 'email' && <StepEmail onNext={handleEmailNext} onGoogleMfaRequired={handleGoogleMfaRequired} />}
-            {step === 'pending' && <StepPending email={emailData.email} firstName={emailData.firstName} onBack={reset} />}
-            {step === 'rejected' && <StepRejected email={emailData.email} onBack={reset} />}
-            {step === 'accept' && <StepAccept email={emailData.email} firstName={emailData.firstName} setupToken={setupToken} onBack={reset} />}
-            {step === 'password' && <StepPassword
-              email={emailData.email}
-              firstName={emailData.firstName}
-              onBack={reset}
-              onForgot={() => setStep('forgot')}
-              onMfaRequired={(ticket) => { setMfaTicket(ticket); setStep('mfa'); }}
-            />}
-            {step === 'mfa' && <StepMfa email={emailData.email} mfaTicket={mfaTicket} onBack={() => setStep('password')} />}
-            {step === 'forgot' && <StepForgotPassword email={emailData.email} onBack={() => setStep('password')} />}
-            {step === 'reset' && <StepResetPassword token={resetToken} onBack={() => setStep('forgot')} />}
+      <Topbar />
+      <Hero>
+        {step === 'email' && <StepEmail onNext={handleEmailNext} onGoogleMfaRequired={handleGoogleMfaRequired} />}
+        {step === 'pending' && <StepPending email={emailData.email} firstName={emailData.firstName} onBack={reset} />}
+        {step === 'rejected' && <StepRejected email={emailData.email} onBack={reset} />}
+        {step === 'accept' && <StepAccept email={emailData.email} firstName={emailData.firstName} setupToken={setupToken} onBack={reset} />}
+        {step === 'password' && <StepPassword
+          email={emailData.email}
+          firstName={emailData.firstName}
+          onBack={reset}
+          onForgot={() => setStep('forgot')}
+          onMfaRequired={(ticket) => { setMfaTicket(ticket); setStep('mfa'); }}
+        />}
+        {step === 'mfa' && <StepMfa email={emailData.email} mfaTicket={mfaTicket} onBack={() => setStep('password')} />}
+        {step === 'forgot' && <StepForgotPassword email={emailData.email} onBack={() => setStep('password')} />}
+        {step === 'reset' && <StepResetPassword token={resetToken} onBack={() => setStep('forgot')} />}
 
-            <div className="right-foot">Need help? <a href={`mailto:${SUPPORT_EMAIL}`}>Contact IT Support</a></div>
-          </div>
-          {/* Legal labels, presentational only — no Privacy Policy / Terms of
-              Use pages exist in this app yet, so these are plain text rather
-              than links to nowhere. */}
-          <div className="right-legal">
-            <span>© {new Date().getFullYear()} Profimax</span>
-            <span className="right-legal-sep">|</span>
-            <span>Privacy Policy</span>
-            <span className="right-legal-sep">|</span>
-            <span>Terms of Use</span>
-          </div>
+        <div className="right-foot">Need help? <a href={`mailto:${SUPPORT_EMAIL}`}>Contact IT Support</a></div>
+      </Hero>
+      {/* Legal labels, presentational only — no Privacy Policy / Terms of
+          Use pages exist in this app yet, so these are plain text rather
+          than links to nowhere. */}
+      <footer className="pagefoot">
+        <span>© {new Date().getFullYear()} Profimax</span>
+        <div className="pagefoot-legal">
+          <span>Privacy Policy</span>
+          <span className="dot-sep">·</span>
+          <span>Terms of Use</span>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
